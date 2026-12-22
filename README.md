@@ -64,7 +64,7 @@ python src/fraudguard/stream.py --data data/creditcard.csv \
 streamlit run streamlit_app.py
 ```
 
-For a live feed, replace `--batch` with `--speed 5` (transactions per second). With `--test-ids`, the dashboard measures performance only on transactions the models never trained on.
+For a live feed, replace `batch` with `speed 5` (transactions per second). With `test-ids`, the dashboard measures performance only on transactions the models never trained on.
 
 Email alerts are optional. Set `FRAUDGUARD_SENDER`, `FRAUDGUARD_PASSWORD` (a Gmail app password) and `FRAUDGUARD_RECEIVER` as environment variables.
 
