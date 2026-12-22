@@ -1,0 +1,40 @@
+# FraudGuard — Quick Commands
+
+The dataset is too large for GitHub. Download `creditcard.csv` from
+https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud and put it in `data/`.
+
+## Dashboard
+```bash
+streamlit run streamlit_app.py
+```
+
+## Streamer
+```bash
+python src/fraudguard/stream.py \
+  --data data/creditcard.csv \
+  --model models/eval/hist_gbt.joblib \
+  --speed 500 \
+  --limit 284807 \
+  --out data/stream_results.csv
+```
+- `--speed` = transactions per second (500 = fast, 1 = real-time)
+- `--limit` = 284807 full dataset, 
+- `--sample random` can be added to randomise which rows are streamed
+
+## Full run (all 284,807 at once, takes seconds)
+```bash
+python src/fraudguard/stream.py \
+  --data data/creditcard.csv \
+  --model models/eval/extra_trees.joblib \
+  --test-ids models/eval/test_ids.csv \
+  --threshold 0.3 --limit 284807 --sample head --batch
+```
+- `--test-ids` makes the dashboard measure accuracy only on transactions the model never trained on
+
+## Evaluate (generates metrics + plots)
+```bash
+python src/fraudguard/evaluate.py \
+  --data data/creditcard.csv \
+  --outdir models/eval
+```
+- outputs `evaluation_summary.json`, `evaluation_table.csv`, and PR/ROC curve plots to `models/eval/`
